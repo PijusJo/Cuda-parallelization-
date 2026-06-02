@@ -1,6 +1,33 @@
-*.i
-*.ii
-*.gpu
-*.ptx
+# Build output
+x64/
+Debug/
+Release/
+
+# Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Compiled objects
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.idb
+
+# Build logs
+*.log
+*.tlog
+
+# Cache
+*.cache
+*.db
+*.opendb
+
+# CUDA intermediate files
 *.cubin
 *.fatbin
+*.ptx
+*.gpu
