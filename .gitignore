@@ -1,4 +1,5 @@
 # Build output
+CudaRuntime1/
 x64/
 Debug/
 Release/

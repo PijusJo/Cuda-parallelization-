@@ -35,11 +35,11 @@ __device__ stud Students[1000];
 
 __global__ void addKernel(stud* arr, int arrsize)
 {
-    while (true) {
-        int i = atomicAdd(&taken, 1);
-        if (i >= arrsize) {
-            break;
-        }
+	int totalThreads = gridDim.x * blockDim.x;
+    int x = blockIdx.x * blockDim.x + threadIdx.x;
+	int i = x;
+    
+    while (i < arrsize) {
         stud newstud = arr[i];
         int grade = round(newstud.grade);
         int charlen = 0;
@@ -65,12 +65,13 @@ __global__ void addKernel(stud* arr, int arrsize)
             int j = atomicAdd(&Outputed, 1);
             Students[j] = newstud;
         }
+        i += totalThreads;
     }
 }
 
 int main()
 {
-    ifstream input_file("Pijus_Jovaisa_IFF_3_10_LB3_1.json");
+    ifstream input_file("DataSet_1.json");
     json text;
     text = json::parse(input_file);
     input_file.close();
